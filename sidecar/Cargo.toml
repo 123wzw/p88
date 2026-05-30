@@ -1,0 +1,28 @@
+[package]
+name = "bioalign-core"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.75"
+
+[[bin]]
+name = "bioalign-core"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+byteorder = "1.5"
+rayon = "1.8"
+num_cpus = "1.16"
+parking_lot = "0.12"
+clap = { version = "4.4", features = ["derive"] }
+anyhow = "1.0"
+thiserror = "1.0"
+crossbeam-channel = "0.5"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+target-features = ["avx2", "sse4.1", "sse4.2"]
